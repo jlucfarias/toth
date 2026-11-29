@@ -12,14 +12,11 @@ use std::{
   fs,
 };
 
-use crate::{
-  Book,
-};
+use crate::Book;
 
 const DEFAULT_TITLEPAGE_TEMPLATE: &str = include_str!("../../templates/pages/titlepage.xhtml");
 
-pub(crate) struct Epub {
-}
+pub(crate) struct Epub {}
 
 impl Epub {
   pub(crate) fn new() -> Self {
@@ -63,7 +60,11 @@ impl Epub {
       other => return Err(format!("Unsupported cover format: {other}").into()),
     };
 
-    builder.add_cover_image(format!("images/cover.{}", kind.extension()), cover_content.as_slice(), mime)?;
+    builder.add_cover_image(
+      format!("images/cover.{}", kind.extension()),
+      cover_content.as_slice(),
+      mime,
+    )?;
 
     Ok(())
   }
@@ -94,12 +95,15 @@ impl Epub {
       };
       let result = engine.template("titlepage").render(&titlepage_context).to_string()?;
 
-      let titlepage_path = epub_configs.titlepage_path().map(|p| p.to_string_lossy().into_owned()).unwrap_or("text/titlepage.xhtml".to_string());
+      let titlepage_path = epub_configs
+        .titlepage_path()
+        .map(|p| p.to_string_lossy().into_owned())
+        .unwrap_or("text/titlepage.xhtml".to_string());
 
       builder.add_content(
         EpubContent::new(titlepage_path, result.as_bytes())
           .title(titlepage_name)
-          .reftype(ReferenceType::TitlePage)
+          .reftype(ReferenceType::TitlePage),
       )?;
     }
 

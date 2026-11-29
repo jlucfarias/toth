@@ -15,7 +15,7 @@ impl ExportFormat {
 }
 
 impl fmt::Display for ExportFormat {
-  fn fmt(&self, f: &mut fmt::Formatter<'_>)-> fmt::Result {
+  fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
     f.write_str(self.extension())
   }
 }

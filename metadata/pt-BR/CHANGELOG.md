@@ -9,9 +9,10 @@ e este projeto segue o versionamento semântico ([SemVer]).
 
 ### Adicionado
 
-- Permitir utilizar um nome personalizado para a página de título (`<title>`)
-- Permitir utilizar um caminho personalizado para a página de título no epub
-- Adicionando Justfile
+- Permitir utilizar um nome personalizado para a página de título (`<title>`).
+- Permitir utilizar um caminho personalizado para a página de título no epub.
+- Adicionando Justfile.
+- Adicionando arquivo `rustfmt.toml` e reformatando arquivos.
 
 ## [0.2.0] - 2026-11-20
 

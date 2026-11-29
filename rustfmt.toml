@@ -1,0 +1,24 @@
+# Enable unstable formatting options
+unstable_features = true
+
+# Indentation and line width
+max_width = 120
+newline_style = "Auto"
+tab_spaces = 2
+
+# Braces and blocks
+brace_style = "PreferSameLine"
+empty_item_single_line = false
+
+# Imports and reordering
+imports_layout = "HorizontalVertical"
+reorder_imports = true
+reorder_modules = true
+
+# Trailing commas
+match_block_trailing_comma = true
+trailing_comma = "Vertical"
+
+# Misc
+merge_derives = true
+use_field_init_shorthand = true

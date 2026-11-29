@@ -1,6 +1,6 @@
 mod book;
-mod format;
 mod export;
+mod format;
 pub(crate) mod utils;
 
 pub use book::{

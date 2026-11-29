@@ -23,7 +23,7 @@ where
 
   let helper = Helper::deserialize(deserializer)?;
   match helper {
-    Helper::Single(val) => Ok(vec!(val)),
+    Helper::Single(val) => Ok(vec![val]),
     Helper::Multiple(vals) => Ok(vals),
   }
 }

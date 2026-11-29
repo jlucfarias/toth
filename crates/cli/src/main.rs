@@ -43,7 +43,7 @@ fn main() -> ExitCode {
       eprintln!("Error: {:?}", err);
 
       ExitCode::FAILURE
-    }
+    },
   }
 }
 
