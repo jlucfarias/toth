@@ -11,6 +11,7 @@ e este projeto segue o versionamento semântico ([SemVer]).
 
 - Permitir utilizar um nome personalizado para a página de título (`<title>`)
 - Permitir utilizar um caminho personalizado para a página de título no epub
+- Adicionando Justfile
 
 ## [0.2.0] - 2026-11-20
 
