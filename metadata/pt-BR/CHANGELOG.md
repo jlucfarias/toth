@@ -14,6 +14,10 @@ e este projeto segue o versionamento semântico ([SemVer]).
 - Adicionando Justfile.
 - Adicionando arquivo `rustfmt.toml` e reformatando arquivos.
 
+### Alterado
+
+- Melhorando o tratamento de erros e as mensagens
+
 ## [0.2.0] - 2026-11-20
 
 ### Adicionado

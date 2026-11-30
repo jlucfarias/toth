@@ -8,22 +8,26 @@ use epub_builder::{
 use upon::Engine;
 use std::{
   borrow::Cow,
-  error::Error,
   fs,
 };
 
-use crate::Book;
+use crate::{
+  Book,
+  ExportError,
+};
 
 const DEFAULT_TITLEPAGE_TEMPLATE: &str = include_str!("../../templates/pages/titlepage.xhtml");
 
-pub(crate) struct Epub {}
+pub struct Epub {}
+
+const SUPPORTED_COVER_FORMATS: &str = "PNG, JPEG or GIF";
 
 impl Epub {
   pub(crate) fn new() -> Self {
     Self {}
   }
 
-  fn add_metadata(builder: &mut EpubBuilder<ZipLibrary>, book: &Book) -> Result<(), Box<dyn Error>> {
+  fn add_metadata(builder: &mut EpubBuilder<ZipLibrary>, book: &Book) -> Result<(), ExportError> {
     builder
       .metadata("title", book.title())?
       .metadata("generator", "Toth Ebook Generator")?;
@@ -51,13 +55,21 @@ impl Epub {
     Ok(())
   }
 
-  fn add_cover(builder: &mut EpubBuilder<ZipLibrary>, book: &Book) -> Result<(), Box<dyn Error>> {
+  fn add_cover(builder: &mut EpubBuilder<ZipLibrary>, book: &Book) -> Result<(), ExportError> {
     let cover_path = book.root_path().join(book.cover_path());
-    let cover_content = fs::read(cover_path)?;
-    let kind = infer::get(&cover_content).ok_or("Test")?;
+    let cover_content = fs::read(&cover_path).map_err(|err| ExportError::io(&cover_path, err))?;
+    let kind = infer::get(&cover_content).ok_or_else(|| {
+      ExportError::invalid_cover(
+        &cover_path,
+        format!("not a recognized image file (expected {SUPPORTED_COVER_FORMATS})")
+      )
+    })?;
     let mime = match kind.mime_type() {
       mime @ ("image/png" | "image/jpeg" | "image/gif") => mime,
-      other => return Err(format!("Unsupported cover format: {other}").into()),
+      other => return Err(ExportError::invalid_cover(
+        &cover_path,
+        format!("Unsupported cover format: {other} (expected {SUPPORTED_COVER_FORMATS})"),
+      )),
     };
 
     builder.add_cover_image(
@@ -69,7 +81,7 @@ impl Epub {
     Ok(())
   }
 
-  fn add_content(builder: &mut EpubBuilder<ZipLibrary>, book: &Book) -> Result<(), Box<dyn Error>> {
+  fn add_content(builder: &mut EpubBuilder<ZipLibrary>, book: &Book) -> Result<(), ExportError> {
     let mut engine = Engine::new();
     let epub_configs = book.epub_configs();
 
@@ -77,7 +89,7 @@ impl Epub {
       let template_content: Cow<'static, str> = match epub_configs.titlepage_template() {
         Some(titlepage_template) => {
           let template_path = book.root_path().join(titlepage_template);
-          let content = fs::read_to_string(template_path)?;
+          let content = fs::read_to_string(&template_path).map_err(|err| ExportError::io(&template_path, err))?;
 
           Cow::Owned(content)
         },
@@ -110,7 +122,7 @@ impl Epub {
     Ok(())
   }
 
-  pub(crate) fn generate(&self, book: &Book) -> Result<Vec<u8>, Box<dyn Error>> {
+  pub(crate) fn generate(&self, book: &Book) -> Result<Vec<u8>, ExportError> {
     let mut builder = EpubBuilder::new(ZipLibrary::new()?)?;
     builder.epub_version(EpubVersion::V30);
 

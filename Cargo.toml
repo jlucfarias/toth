@@ -9,3 +9,8 @@ members = [
 version = "0.1.0"
 edition = "2024"
 authors = ["João Lucas Farias"]
+license = "MIT"
+repository = "https://github.com/jlucfarias/toth"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"

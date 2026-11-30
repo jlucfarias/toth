@@ -678,6 +678,7 @@ dependencies = [
  "epub-builder",
  "infer",
  "serde",
+ "thiserror",
  "toml",
  "upon 0.11.0",
 ]

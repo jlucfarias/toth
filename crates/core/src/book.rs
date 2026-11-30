@@ -3,7 +3,6 @@ use chrono::{
   Utc,
 };
 use std::{
-  error::Error,
   path::{
     Path,
     PathBuf,
@@ -12,12 +11,13 @@ use std::{
 use serde::Deserialize;
 
 use crate::{
-  export::epub::Epub,
+  CommonError,
   ExportFormat,
+  export::epub::Epub,
   utils::serde::{
     date_or_datetime,
     single_or_vec,
-  }
+  },
 };
 
 #[derive(Debug, Deserialize, Default)]
@@ -55,12 +55,14 @@ impl EpubConfig {
 pub struct Book {
   title: String,
   description: Option<String>,
+  cover_path: PathBuf,
   #[serde(deserialize_with = "single_or_vec")]
   author: Vec<String>,
   #[serde(deserialize_with = "single_or_vec")]
   subject: Vec<String>,
   #[serde(deserialize_with = "single_or_vec")]
   language: Vec<String>,
+
   #[serde(default, deserialize_with = "date_or_datetime")]
   publish_date: Option<DateTime<Utc>>,
 
@@ -69,11 +71,10 @@ pub struct Book {
 
   #[serde(skip)]
   root_path: PathBuf,
-  cover_path: PathBuf,
 }
 
 impl Book {
-  pub fn new(toml_content: &str, path: &Path) -> Result<Self, Box<dyn Error>> {
+  pub fn new(toml_content: &str, path: &Path) -> Result<Self, CommonError> {
     let mut book: Book = toml::from_str(toml_content)?;
     book.root_path = path.to_path_buf();
 
@@ -116,9 +117,9 @@ impl Book {
     &self.epub
   }
 
-  pub fn export(&self, format: ExportFormat) -> Result<Vec<u8>, Box<dyn Error>> {
+  pub fn export(&self, format: ExportFormat) -> Result<Vec<u8>, CommonError> {
     match format {
-      ExportFormat::Epub => Epub::new().generate(self),
+      ExportFormat::Epub => Ok(Epub::new().generate(self)?),
     }
   }
 }

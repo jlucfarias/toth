@@ -14,6 +14,10 @@ and this project adheres to Semantic Versioning ([SemVer]).
 - Add Justfile
 - Add `rustfmt.toml` file and reformat files
 
+### Changed
+
+- Improve error handling and messages
+
 ## [0.2.0] - 2026-11-20
 
 ### Added
