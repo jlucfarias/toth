@@ -7,16 +7,18 @@ and this project adheres to Semantic Versioning ([SemVer]).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-07
+
 ### Added
 
-- Allow using a custom titlepage name (`<title>`)
-- Allow using a custom titlepage path on epub
-- Add Justfile
-- Add `rustfmt.toml` file and reformat files
+- Allow using a custom titlepage name (`<title>`).
+- Allow using a custom titlepage path on epub.
+- Add Justfile.
+- Add `rustfmt.toml` file and reformat files.
 
 ### Changed
 
-- Improve error handling and messages
+- Improve error handling and messages.
 
 ## [0.2.0] - 2026-11-20
 

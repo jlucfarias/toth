@@ -7,6 +7,8 @@ e este projeto segue o versionamento semântico ([SemVer]).
 
 ## [Não lançado]
 
+## [0.3.0] - 2026-12-07
+
 ### Adicionado
 
 - Permitir utilizar um nome personalizado para a página de título (`<title>`).
