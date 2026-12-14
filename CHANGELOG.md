@@ -7,6 +7,10 @@ and this project adheres to Semantic Versioning ([SemVer]).
 
 ## [Unreleased]
 
+### Added
+
+- Creating foreword page using template file.
+
 ## [0.3.0] - 2026-12-07
 
 ### Added

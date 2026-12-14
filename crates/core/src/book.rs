@@ -51,11 +51,51 @@ impl EpubConfig {
   }
 }
 
+#[derive(Debug, Deserialize, Default)]
+#[serde(default)]
+pub struct Foreword {
+  valediction: String,
+  signature: String,
+}
+
+impl Foreword {
+  pub fn valediction(&self) -> &str {
+    &self.valediction
+  }
+
+  pub fn signature(&self) -> &str {
+    &self.signature
+  }
+}
+
+#[derive(Debug, Deserialize, Default)]
+pub struct ContentItem {
+  title: String,
+  file: Option<PathBuf>,
+  foreword_variables: Option<Foreword>,
+}
+
+impl ContentItem {
+  pub fn title(&self) -> &str {
+    &self.title
+  }
+
+  pub fn file(&self) -> Option<&PathBuf> {
+    self.file.as_ref()
+  }
+
+  pub fn foreword_variables(&self) -> Option<&Foreword> {
+    self.foreword_variables.as_ref()
+  }
+}
+
 #[derive(Debug, Deserialize)]
 pub struct Book {
   title: String,
   description: Option<String>,
   cover_path: PathBuf,
+  content: Vec<ContentItem>,
+
   #[serde(deserialize_with = "single_or_vec")]
   author: Vec<String>,
   #[serde(deserialize_with = "single_or_vec")]
@@ -115,6 +155,10 @@ impl Book {
 
   pub fn epub_configs(&self) -> &EpubConfig {
     &self.epub
+  }
+
+  pub fn content(&self) -> &Vec<ContentItem> {
+    &self.content
   }
 
   pub fn export(&self, format: ExportFormat) -> Result<Vec<u8>, CommonError> {

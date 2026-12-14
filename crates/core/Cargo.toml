@@ -15,6 +15,9 @@ thiserror = "2.0.21"
 toml = "1.1.6"
 upon = "0.11.0"
 
+# Markdown input
+pulldown-cmark = "0.13.6"
+
 # Epub export
 epub-builder = "0.8.3"
 

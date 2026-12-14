@@ -3,7 +3,7 @@ unstable_features = true
 
 # Indentation and line width
 max_width = 120
-newline_style = "Auto"
+newline_style = "Unix"
 tab_spaces = 2
 
 # Braces and blocks
@@ -11,7 +11,9 @@ brace_style = "PreferSameLine"
 empty_item_single_line = false
 
 # Imports and reordering
+group_imports = "StdExternalCrate"
 imports_layout = "HorizontalVertical"
+imports_granularity = "Module"
 reorder_imports = true
 reorder_modules = true
 

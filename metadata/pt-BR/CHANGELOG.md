@@ -7,6 +7,10 @@ e este projeto segue o versionamento semântico ([SemVer]).
 
 ## [Não lançado]
 
+### Adicionado
+
+- Criando página de prefácio utilizando arquivo de modelo.
+
 ## [0.3.0] - 2026-12-07
 
 ### Adicionado

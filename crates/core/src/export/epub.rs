@@ -14,9 +14,11 @@ use std::{
 use crate::{
   Book,
   ExportError,
+  content::Markdown,
 };
 
 const DEFAULT_TITLEPAGE_TEMPLATE: &str = include_str!("../../templates/pages/titlepage.xhtml");
+const DEFAULT_FOREWORD_TEMPLATE: &str = include_str!("../../templates/pages/foreword.xhtml");
 
 pub struct Epub {}
 
@@ -117,6 +119,45 @@ impl Epub {
           .title(titlepage_name)
           .reftype(ReferenceType::TitlePage),
       )?;
+    }
+
+    for content in book.content() {
+      if let Some(file) = content.file() {
+        if file.file_prefix().is_some_and(|p| p == "foreword") {
+          let foreword_template = DEFAULT_FOREWORD_TEMPLATE;
+
+          engine.add_template("foreword", foreword_template)?;
+
+          let foreword_path = book.root_path().join("src").join(file);
+          let foreword_content = fs::read_to_string(&foreword_path).map_err(|err| ExportError::io(&foreword_path, err))?;
+          let markdown_parser = Markdown::new();
+
+          let foreword_variables = content.foreword_variables();
+          let valediction = foreword_variables
+            .map(|f| f.valediction())
+            .filter(|s| !s.is_empty());
+          let signature = foreword_variables
+            .map(|f| f.signature())
+            .filter(|s| !s.is_empty());
+
+          let foreword_context = upon::value! {
+            lang: book.language().first(),
+            title: content.title(),
+            forewordpage_name: "Foreword",
+            content: markdown_parser.parse(foreword_content).trim_end(),
+            valediction: valediction,
+            signature: signature,
+            has_footer: valediction.is_some() || signature.is_some(),
+          };
+          let result = engine.template("foreword").render(&foreword_context).to_string()?;
+
+          builder.add_content(
+            EpubContent::new("text/foreword.xhtml", result.as_bytes())
+              .title("Foreword")
+              .reftype(ReferenceType::Foreword)
+          )?;
+        }
+      }
     }
 
     Ok(())

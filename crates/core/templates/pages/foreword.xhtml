@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="{{ lang }}" xml:lang="{{ lang }}">
+  <head>
+    <title>{{ forewordpage_name }}</title>
+  </head>
+  <body epub:type="frontmatter">
+    <section id="foreword" epub:type="foreword">
+      <h2 epub:type="title">{{ title }}</h2>
+      {{ content }}
+      {%- if has_footer %}
+      <footer class="signature">
+        {%- if valediction %}
+        <p>{{ valediction }}</p>
+        {%- endif %}
+        {%- if signature %}
+        <strong>{{ signature }}</strong>
+        {%- endif %}
+      </footer>
+      {%- endif %}
+    </section>
+  </body>
+</html>
